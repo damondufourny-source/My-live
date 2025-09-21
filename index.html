@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Mes Quêtes</title>
+  <style>
+    body { font-family: Arial; background: #f4f4f4; text-align: center; }
+    h1 { color: #333; }
+    .quest { margin: 10px; }
+    .progress { margin-top: 20px; height: 20px; width: 80%; background: #ddd; margin-left:auto; margin-right:auto; border-radius: 10px; }
+    .bar { height: 100%; width: 0%; background: green; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <h1>⚔️ Mes Quêtes</h1>
+  
+  <div class="quest"><input type="checkbox" onchange="updateProgress()"> Faire 20 pompes</div>
+  <div class="quest"><input type="checkbox" onchange="updateProgress()"> Lire 10 pages d’un livre</div>
+  <div class="quest"><input type="checkbox" onchange="updateProgress()"> Parler à un inconnu</div>
+  <div class="quest"><input type="checkbox" onchange="updateProgress()"> Aider quelqu’un</div>
+  
+  <div class="progress">
+    <div class="bar" id="bar"></div>
+  </div>
+  <p id="percent">0% accompli</p>
+  
+  <script>
+    function updateProgress() {
+      let checkboxes = document.querySelectorAll("input[type=checkbox]");
+      let checked = 0;
+      checkboxes.forEach(c => { if (c.checked) checked++; });
+      let percent = Math.round((checked / checkboxes.length) * 100);
+      document.getElementById("bar").style.width = percent + "%";
+      document.getElementById("percent").innerText = percent + "% accompli";
+    }
+  </script>
+</body>
+</html>
